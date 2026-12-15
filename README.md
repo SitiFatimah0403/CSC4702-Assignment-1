@@ -19,9 +19,15 @@ src/
   RobotArm2D.java         arm model and forward kinematics (T_B^A, T_C^B, T_C^A)
   FKConsoleDemo.java      console version of Part A
   RobotApp.java           JavaFX GUI (Part A tab and Part B tab)
+  Individual.java         GA chromosome [theta1, theta2] and fitness
+  GenerationRecord.java   best result of one generation (+ CSV line)
+  GeneticAlgorithm.java   GA inverse kinematics solver
+  IKSolverApp.java        console app for Part B (3 targets, CSV export)
+test/
+  IKSolverTest.java       checks the final error is < 0.01 for the 3 targets
 ```
 
-Still to add (Part B, other group members): `GeneticAlgorithm`, `Individual`, `GenerationRecord`, `IKSolverApp`, and `ArmRenderer` / `BatchExperiment` / `AssetExport`. `RobotApp.java` uses `GeneticAlgorithm` and `GenerationRecord`, so it compiles only after those are added.
+Still to add (Part B, other group members): `ArmRenderer` / `BatchExperiment` / `AssetExport`.
 
 ## Build and run
 
@@ -40,6 +46,14 @@ Part A JavaFX app only (works without the Part B classes):
 javac --module-path $PATH_TO_FX --add-modules javafx.controls -d out src/Transform2D.java src/RobotArm2D.java src/FKApp.java
 java  --module-path $PATH_TO_FX --add-modules javafx.controls -cp out FKApp
 ```
+Part B console app (no JavaFX needed). Solves the 3 test targets (5,3), (2,5) and (-4,2) with a1 = 4, a2 = 3, prints the best angles, end-effector position and error for every generation, and saves `results/target1.csv` to `results/target3.csv`:
+
+```bash
+javac -d out src/Transform2D.java src/RobotArm2D.java src/Individual.java src/GenerationRecord.java src/GeneticAlgorithm.java src/IKSolverApp.java test/IKSolverTest.java
+java -cp out IKSolverApp          # the 3 test targets
+java -cp out IKSolverApp 5 3      # or one target of your own: x y
+java -cp out IKSolverTest         # test: prints "All 3 tests PASSED" when every error < 0.01
+```
 
 Full JavaFX app with Part A and Part B tabs (after the Part B classes are in `src/`):
 
@@ -57,7 +71,7 @@ java  --module-path $PATH_TO_FX --add-modules javafx.controls -cp out RobotApp
 | Nuraina Elyani Khairul Ashwad | 223230 |
 | Mohamad Danial Asyraaf bin Mohd Hamzani | SA00021 |
 | Siti Fatimah binti Saniy Wong | 223846 |
-| _TBD_ | |
+| Qurratun Aina Sakinah Binti Abdul Rahman | 222698 |
 | _TBD_ | |
 | _TBD_ | |
 
